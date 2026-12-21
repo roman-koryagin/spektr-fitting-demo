@@ -50,6 +50,7 @@ function locations(browse=false){
 page(`<div class="wrap"><button class="link" onclick="product()">Вернуться к оправам</button><h2>${browse?'Салоны оптики':'Выберите салон'}</h2><p class="muted">Укажите удобный адрес. Наличие оправы проверим до вашего визита.</p><div class="tray">${bag.map(mini).join('')}<small>${bag.length?'Выбрано оправ · '+bag.length:''}</small></div><div class="columns"><div>${shops.map(([s],i)=>`<button class="branch" onclick="pick(${i})"><span class="pin">${i+1}</span><div class="grow">${s}<small>Ежедневно · ${hours(i)}</small></div></button>`).join('')}</div><div><div id="map"></div><div id="route" class="sp"></div></div></div><div id="next"></div></div>`)
 if(!window.L){$('#map').innerHTML='Карта недоступна. Адрес можно выбрать из списка.';pick(branch,false);return}
 map=L.map('map',{scrollWheelZoom:false}).fitBounds(shops.map(s=>s.slice(1)),{padding:[26,26]})
+map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
 let tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:18}).addTo(map)
 tiles.on('tileerror',()=>{if($('#map'))$('#map').title='Если карта не загрузилась, воспользуйтесь ссылкой под ней'})
 shops.forEach(([s,x,y],k)=>L.marker([x,y],{title:s,icon:L.divIcon({className:'marker',html:'<div class="pin">'+(k+1)+'</div>',iconSize:[34,34]})}).addTo(map).on('click',()=>pick(k)))
